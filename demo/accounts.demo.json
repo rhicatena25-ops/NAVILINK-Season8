@@ -1,0 +1,26 @@
+{
+  "admin": [
+    {
+      "username": "admin01",
+      "password": "ChangeMe-Admin1",
+      "name": "Demo Admin"
+    }
+  ],
+  "teacher": [
+    {
+      "username": "teacher01",
+      "password": "ChangeMe-Teacher1",
+      "name": "Demo Teacher",
+      "dept": "Science"
+    }
+  ],
+  "student": [
+    {
+      "username": "student001",
+      "password": "ChangeMe-Student1",
+      "name": "Demo Student",
+      "id": "2026-1001",
+      "program": "G7"
+    }
+  ]
+}

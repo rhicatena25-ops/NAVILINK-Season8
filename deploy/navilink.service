@@ -1,0 +1,25 @@
+# Only for a server WITHOUT cPanel (Debian/Ubuntu names: www-data, mysql.service). On cPanel & WHM use DEPLOY_CPANEL.md.
+# sudo cp deploy/navilink.service /etc/systemd/system/ && sudo systemctl enable --now navilink
+# Edit User and the two paths to match where you put the folder.
+[Unit]
+Description=NAVILINK website
+After=network.target mysql.service
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/navilink
+ExecStart=/var/www/navilink/venv/bin/python serve.py
+Restart=always
+RestartSec=3
+# the service can only write to its own log folder and cannot gain extra rights
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/navilink/logs
+ProtectKernelTunables=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# Several copies: copy this file as navilink@.service, use  Environment=NAVILINK_PORT=%i  and start navilink@8000, navilink@8001
+
+[Install]
+WantedBy=multi-user.target

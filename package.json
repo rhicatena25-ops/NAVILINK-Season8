@@ -1,0 +1,7 @@
+{
+  "name": "navilink",
+  "private": true,
+  "description": "NAVILINK has no runtime npm dependencies; esbuild is only used by build.py to minify.",
+  "devDependencies": { "esbuild": "^0.25.0" },
+  "scripts": { "build": "python build.py" }
+}

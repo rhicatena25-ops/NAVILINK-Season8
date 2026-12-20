@@ -1,0 +1,15 @@
+.env
+logs/
+__pycache__/
+*.pyc
+navilink.db*
+node_modules/
+.git
+deploy/
+!deploy/cpanel
+docker-compose.yml
+demo/
+src/
+tools/
+node_modules/
+.env

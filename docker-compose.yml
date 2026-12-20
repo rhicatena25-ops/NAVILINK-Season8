@@ -1,0 +1,37 @@
+# docker compose up -d --build      (put the passwords in a .env file next to this one, see .env.example)
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${NAVILINK_DB_ROOT_PASSWORD:?set NAVILINK_DB_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${NAVILINK_DB_NAME:-navilink}
+      MYSQL_USER: ${NAVILINK_DB_USER:-navilink}
+      MYSQL_PASSWORD: ${NAVILINK_DB_PASSWORD:?set NAVILINK_DB_PASSWORD in .env}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --max_allowed_packet=64M
+    volumes:
+      - navilink_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NAVILINK_DB_HOST: db
+      NAVILINK_DB_NAME: ${NAVILINK_DB_NAME:-navilink}
+      NAVILINK_DB_USER: ${NAVILINK_DB_USER:-navilink}
+      NAVILINK_DB_PASSWORD: ${NAVILINK_DB_PASSWORD}
+      NAVILINK_HTTPS: "1"
+      NAVILINK_GUEST_PASSWORD: ${NAVILINK_GUEST_PASSWORD:-change-me}
+    ports:
+      - "127.0.0.1:8000:8000"      # nginx (see deploy/nginx.conf) talks to this and adds https
+
+volumes:
+  navilink_db:
