@@ -17,6 +17,7 @@ jobs:
         env:
           STRIX_LLM: ${{ secrets.STRIX_LLM }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          STRIX_REASONING_EFFORT: low
         run: strix -n -t ./ --scan-mode quick
 
       - name: Upload report
